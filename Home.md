@@ -53,7 +53,7 @@ CONFIG_DEFAULT_SECURITY="apparmor"
 
 Please note that running Snaps require systemd. There are plenty of solutions to run systemd on WSL2 without breaking Micrososft's init system, we like [genie](https://github.com/arkane-systems/genie).
 
-2. We are currently privately working out the changes required to include LXC/LXD support, but right now the required changes result in strange bugs in our kernel. As soon as those are fixed, they'll be included here.
+2. We are currently privately working out the changes required to include full LXC/LXD support, but right now the required changes result in strange bugs in our kernel. It's important to note that LXC/LXD will run in this kernel as it stands, but as the network stack for WSL2 is super messy and the kerel doesn't includes all the required changes for LXD to properly configure the network (ex.: `CONFIG_NFT_MASQ`), it's possible that it'll break somewhere. If you want to keep going and test its usefulness, you can follow this tutorial: https://wsl.dev/wsl2-lxd-funtoo/
 
 2. USBIP related changes used to be included in our private builds, but with the release of [usbipd-win](https://github.com/dorssel/usbipd-win/) and the inclusion of the necessary changes upstream they aren't required anymore, except for cases where special drivers should be included. All changes in that regard have been backtracked, but if you require any drivers to be included in our build feel free to open an issue with us.
 
