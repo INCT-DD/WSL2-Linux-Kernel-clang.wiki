@@ -2,6 +2,20 @@
 
 In this wiki you'll find relevant information about our build. The homepage will be dedicated to listing current non-standard optimizations and alterations made to upstream for this build and what they change/add here downstream.
 
+### Benchmarks
+
+1. hackbench
+
+Using: `time -p bash -c "for (( i=0; i<100; i++ )); do hackbench -pTl 4000; done;"`
+
+**Results:**
+
+| Default Kernel | Our Kernel |
+| -------------- | ---------- |
+| real 409.62<br>user 270.90<br>sys 2654.53 | real 385.36<br>user 263.94<br>sys 2482.09
+
+Difference: 5.92%
+
 ## Compiler (Clang/LLVM)
 
 | Flag | Description |
